@@ -3,3 +3,13 @@
 #app .angel-initial-portrait {width:min(100%,520px);margin:auto;flex:0 1 auto;}
 #app .angel-initial-portrait img {display:block;width:100%;height:auto;max-height:calc(100svh - 155px);object-fit:contain;}
 @media (max-width:430px){#app {padding:12px 8px;}}
+
+/* 2210: the angel overview is the upper route because this app has no bottom My tab. */
+#app .angel-personal-menu{width:min(100%,520px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px auto;flex:none}
+#app .angel-personal-menu[hidden]{display:none!important}
+#app .angel-personal-menu button{font:600 15px system-ui,sans-serif;color:var(--ga-ink);background:var(--ga-selected,var(--ga-light));border:1px solid var(--ga-edge);border-radius:14px;min-height:44px;min-width:0;padding:10px;cursor:pointer}
+#app[data-angel-overview] .angel-initial-portrait img{max-height:calc(100svh - 220px);min-height:0;object-fit:contain}
+#app .angel-personal-menu button:focus-visible{outline:2px solid var(--ga-ink);outline-offset:2px}
+/* Keep the two second-level cards adjacent to the existing portrait, not bottom navigation. */
+#app[data-angel-overview] .angel-initial-portrait{margin:auto auto 0}
+#app[data-angel-overview] .angel-personal-menu{margin:12px auto auto}
